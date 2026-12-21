@@ -54,6 +54,7 @@ public sealed class RouteAuthorizationTests : IDisposable
             "/api/peaks",
             $"/api/ascents/{SampleId}",
             $"/api/ascents/by-user/{SampleId}",
+            "/api/ascents/peaks/most-climbed",
             $"/api/profiles/{SampleId}",
             "/api/peak/swagger/v1/swagger.json",
             "/api/ascent/swagger/v1/swagger.json"
