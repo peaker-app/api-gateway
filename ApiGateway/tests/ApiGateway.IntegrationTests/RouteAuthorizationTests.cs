@@ -41,6 +41,8 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "GET", "/api/social/follow-requests" },
             { "POST", $"/api/social/follow-requests/{SampleId}/accept" },
             { "DELETE", $"/api/social/followers/{SampleId}" },
+            { "PUT", $"/api/social/ascents/{SampleId}/kudos" },
+            { "DELETE", $"/api/social/ascents/{SampleId}/kudos" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
             { "POST", $"/api/admin/users/{SampleId}/roles" },
             { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" }
@@ -69,7 +71,8 @@ public sealed class RouteAuthorizationTests : IDisposable
             $"/api/profiles/cards?ids={SampleId}",
             $"/api/social/users/{SampleId}/followers",
             $"/api/social/users/{SampleId}/following",
-            $"/api/social/users/{SampleId}/summary"
+            $"/api/social/users/{SampleId}/summary",
+            $"/api/social/ascents/{SampleId}/kudos"
         };
 
     [Theory]
