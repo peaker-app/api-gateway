@@ -11,11 +11,15 @@ internal static class RateLimitingExtensions
     public const string AuthPolicyName = "auth";
     public const string RegisterPolicyName = "register";
     public const string CatalogPolicyName = "catalog";
+    public const string PeopleSearchPolicyName = "people-search";
+    public const string SocialWritePolicyName = "social-write";
 
     private const int GlobalPermitLimit = 100;
     private const int AuthPermitLimit = 5;
     private const int RegisterPermitLimit = 10;
     private const int CatalogPermitLimit = 20;
+    private const int PeopleSearchPermitLimit = 20;
+    private const int SocialWritePermitLimit = 30;
     private const string SubjectClaim = "sub";
     private const string UnknownClient = "unknown";
 
@@ -43,6 +47,14 @@ internal static class RateLimitingExtensions
             options.AddPolicy(
                 CatalogPolicyName,
                 context => CreatePartition(ResolveSubjectKey(context), CatalogPermitLimit));
+
+            options.AddPolicy(
+                PeopleSearchPolicyName,
+                context => CreatePartition(ResolveSubjectKey(context), PeopleSearchPermitLimit));
+
+            options.AddPolicy(
+                SocialWritePolicyName,
+                context => CreatePartition(ResolveSubjectKey(context), SocialWritePermitLimit));
         });
 
     private static RateLimitPartition<string> CreatePartition(
