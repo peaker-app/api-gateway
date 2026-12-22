@@ -36,6 +36,11 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "POST", "/api/auth/logout/all" },
             { "DELETE", "/api/auth/me" },
             { "GET", "/api/social/me/export" },
+            { "POST", "/api/social/follows" },
+            { "DELETE", $"/api/social/follows/{SampleId}" },
+            { "GET", "/api/social/follow-requests" },
+            { "POST", $"/api/social/follow-requests/{SampleId}/accept" },
+            { "DELETE", $"/api/social/followers/{SampleId}" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
             { "POST", $"/api/admin/users/{SampleId}/roles" },
             { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" }
@@ -59,7 +64,12 @@ public sealed class RouteAuthorizationTests : IDisposable
             $"/api/profiles/{SampleId}",
             "/api/peak/swagger/v1/swagger.json",
             "/api/ascent/swagger/v1/swagger.json",
-            "/api/social/swagger/v1/swagger.json"
+            "/api/social/swagger/v1/swagger.json",
+            "/api/profiles/search?q=ruben",
+            $"/api/profiles/cards?ids={SampleId}",
+            $"/api/social/users/{SampleId}/followers",
+            $"/api/social/users/{SampleId}/following",
+            $"/api/social/users/{SampleId}/summary"
         };
 
     [Theory]
