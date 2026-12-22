@@ -35,6 +35,7 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "POST", "/api/auth/logout" },
             { "POST", "/api/auth/logout/all" },
             { "DELETE", "/api/auth/me" },
+            { "GET", "/api/social/me/export" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
             { "POST", $"/api/admin/users/{SampleId}/roles" },
             { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" }
@@ -57,7 +58,8 @@ public sealed class RouteAuthorizationTests : IDisposable
             "/api/ascents/peaks/most-climbed",
             $"/api/profiles/{SampleId}",
             "/api/peak/swagger/v1/swagger.json",
-            "/api/ascent/swagger/v1/swagger.json"
+            "/api/ascent/swagger/v1/swagger.json",
+            "/api/social/swagger/v1/swagger.json"
         };
 
     [Theory]

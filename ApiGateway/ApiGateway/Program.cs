@@ -39,6 +39,7 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/api/account/swagger/v1/swagger.json", "account-service");
         options.SwaggerEndpoint("/api/peak/swagger/v1/swagger.json", "peak-service");
         options.SwaggerEndpoint("/api/ascent/swagger/v1/swagger.json", "ascent-service");
+        options.SwaggerEndpoint("/api/social/swagger/v1/swagger.json", "social-service");
         options.RoutePrefix = "swagger";
         options.EnablePersistAuthorization();
     });

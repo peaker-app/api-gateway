@@ -19,7 +19,7 @@ internal class IsolatedGateway(params KeyValuePair<string, string?>[] overrides)
     private const string FailFast = "00:00:00.100";
     private const string LoopbackNetwork = "ForwardedHeaders:KnownNetworks:0";
 
-    private static readonly string[] ClusterIds = ["auth", "account", "peak", "ascent"];
+    private static readonly string[] ClusterIds = ["auth", "account", "peak", "ascent", "social"];
 
     public static IsolatedGateway TrustingLoopbackProxies() =>
         new(new KeyValuePair<string, string?>(LoopbackNetwork, "127.0.0.0/8"));
