@@ -43,6 +43,10 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "DELETE", $"/api/social/followers/{SampleId}" },
             { "PUT", $"/api/social/ascents/{SampleId}/kudos" },
             { "DELETE", $"/api/social/ascents/{SampleId}/kudos" },
+            { "POST", "/api/social/reports" },
+            { "GET", "/api/social/notifications" },
+            { "GET", "/api/admin/social/reports" },
+            { "POST", "/api/admin/social/moderation/hide" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
             { "POST", $"/api/admin/users/{SampleId}/roles" },
             { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" }
@@ -53,7 +57,12 @@ public sealed class RouteAuthorizationTests : IDisposable
         {
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
             { "POST", $"/api/admin/users/{SampleId}/roles" },
-            { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" }
+            { "DELETE", $"/api/admin/users/{SampleId}/roles/Admin" },
+            { "GET", "/api/admin/social/reports" },
+            { "POST", $"/api/admin/social/reports/{SampleId}/assign" },
+            { "POST", "/api/admin/social/moderation/hide" },
+            { "POST", "/api/admin/social/moderation/restore" },
+            { "GET", "/api/admin/social/moderation/actions" }
         };
 
     public static TheoryData<string> AnonymousRoutes =>
@@ -94,6 +103,16 @@ public sealed class RouteAuthorizationTests : IDisposable
         using HttpClient client = _factory.CreateClient();
 
         using HttpResponseMessage response = await client.GetAsync(new Uri(path, UriKind.Relative));
+
+        response.StatusCode.Should().NotBe(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task Notice_WithoutToken_IsNotRejectedAtTheGateway()
+    {
+        using HttpClient client = _factory.CreateClient();
+
+        using HttpResponseMessage response = await client.PostAsync(new Uri("/api/social/notices", UriKind.Relative), null);
 
         response.StatusCode.Should().NotBe(HttpStatusCode.Unauthorized);
     }

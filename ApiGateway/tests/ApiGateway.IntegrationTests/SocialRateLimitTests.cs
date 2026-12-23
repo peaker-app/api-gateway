@@ -14,6 +14,7 @@ public sealed class SocialRateLimitTests : IDisposable
 {
     private const int PeopleSearchPermitLimit = 20;
     private const int SocialWritePermitLimit = 30;
+    private const int NoticesPermitLimit = 5;
 
     private readonly IsolatedGateway _factory = new();
     private readonly TestTokenSigning _tokenSigning = new();
@@ -72,6 +73,38 @@ public sealed class SocialRateLimitTests : IDisposable
         response.StatusCode.Should().NotBe(HttpStatusCode.TooManyRequests);
     }
 
+    [Fact]
+    public async Task Notices_BeyondFivePerHourFromTheSameAddress_AreRejected()
+    {
+        using HttpClient client = _factory.CreateClient();
+
+        for (int attempt = 0; attempt < NoticesPermitLimit; attempt++)
+        {
+            using HttpResponseMessage allowed = await client.PostAsync(NoticeRoute, null);
+            allowed.StatusCode.Should().NotBe(HttpStatusCode.TooManyRequests);
+        }
+
+        using HttpResponseMessage rejected = await client.PostAsync(NoticeRoute, null);
+
+        rejected.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+        rejected.Headers.RetryAfter.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task Notices_DoNotSpendTheSocialWriteBudget()
+    {
+        using HttpClient client = SignedClient(_tokenSigning.CreateAccessToken());
+
+        for (int attempt = 0; attempt < NoticesPermitLimit + 1; attempt++)
+        {
+            using HttpResponseMessage warmUp = await client.PostAsync(NoticeRoute, null);
+        }
+
+        using HttpResponseMessage response = await client.PostAsync(FollowRoute, null);
+
+        response.StatusCode.Should().NotBe(HttpStatusCode.TooManyRequests);
+    }
+
     public void Dispose()
     {
         _signedFactory.Dispose();
@@ -82,6 +115,8 @@ public sealed class SocialRateLimitTests : IDisposable
     private static Uri SearchRoute => new("/api/profiles/search?q=ruben", UriKind.Relative);
 
     private static Uri FollowRoute => new("/api/social/follows", UriKind.Relative);
+
+    private static Uri NoticeRoute => new("/api/social/notices", UriKind.Relative);
 
     private HttpClient SignedClient(string accessToken)
     {

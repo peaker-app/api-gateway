@@ -13,6 +13,7 @@ internal static class RateLimitingExtensions
     public const string CatalogPolicyName = "catalog";
     public const string PeopleSearchPolicyName = "people-search";
     public const string SocialWritePolicyName = "social-write";
+    public const string NoticesPolicyName = "notices";
 
     private const int GlobalPermitLimit = 100;
     private const int AuthPermitLimit = 5;
@@ -20,11 +21,13 @@ internal static class RateLimitingExtensions
     private const int CatalogPermitLimit = 20;
     private const int PeopleSearchPermitLimit = 20;
     private const int SocialWritePermitLimit = 30;
+    private const int NoticesPermitLimit = 5;
     private const string SubjectClaim = "sub";
     private const string UnknownClient = "unknown";
 
     private static readonly TimeSpan Window = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan RegisterWindow = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan NoticesWindow = TimeSpan.FromHours(1);
 
     public static IServiceCollection AddGatewayRateLimiting(this IServiceCollection services) =>
         services.AddRateLimiter(options =>
@@ -55,6 +58,10 @@ internal static class RateLimitingExtensions
             options.AddPolicy(
                 SocialWritePolicyName,
                 context => CreatePartition(ResolveSubjectKey(context), SocialWritePermitLimit));
+
+            options.AddPolicy(
+                NoticesPolicyName,
+                context => CreatePartition(ResolveClientKey(context), NoticesPermitLimit, NoticesWindow));
         });
 
     private static RateLimitPartition<string> CreatePartition(
