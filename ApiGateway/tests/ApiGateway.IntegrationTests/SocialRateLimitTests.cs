@@ -42,6 +42,22 @@ public sealed class SocialRateLimitTests : IDisposable
     }
 
     [Fact]
+    public async Task ClubSearch_SharesThePeopleSearchBudget()
+    {
+        using HttpClient client = _factory.CreateClient();
+
+        for (int attempt = 0; attempt < PeopleSearchPermitLimit; attempt++)
+        {
+            using HttpResponseMessage allowed = await client.GetAsync(SearchRoute);
+            allowed.StatusCode.Should().NotBe(HttpStatusCode.TooManyRequests);
+        }
+
+        using HttpResponseMessage rejected = await client.GetAsync(new Uri("/api/social/clubs/search?q=avila", UriKind.Relative));
+
+        rejected.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+    }
+
+    [Fact]
     public async Task SocialWrite_BeyondItsOwnLimitForTheSameUser_IsRejected()
     {
         using HttpClient client = SignedClient(_tokenSigning.CreateAccessToken());

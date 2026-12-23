@@ -46,6 +46,9 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "POST", $"/api/social/ascents/{SampleId}/comments" },
             { "PUT", $"/api/social/comments/{SampleId}" },
             { "DELETE", $"/api/social/comments/{SampleId}" },
+            { "POST", "/api/social/clubs" },
+            { "PUT", $"/api/social/clubs/{SampleId}" },
+            { "DELETE", $"/api/social/clubs/{SampleId}" },
             { "POST", "/api/social/reports" },
             { "GET", "/api/social/notifications" },
             { "GET", "/api/admin/social/reports" },
@@ -85,7 +88,9 @@ public sealed class RouteAuthorizationTests : IDisposable
             $"/api/social/users/{SampleId}/following",
             $"/api/social/users/{SampleId}/summary",
             $"/api/social/ascents/{SampleId}/kudos",
-            $"/api/social/ascents/{SampleId}/comments"
+            $"/api/social/ascents/{SampleId}/comments",
+            "/api/social/clubs/search?q=avila",
+            "/api/social/clubs/montaneros-de-avila"
         };
 
     [Theory]
