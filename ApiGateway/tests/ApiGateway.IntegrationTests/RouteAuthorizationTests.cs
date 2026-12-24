@@ -51,6 +51,7 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "DELETE", $"/api/social/clubs/{SampleId}" },
             { "POST", "/api/social/reports" },
             { "GET", "/api/social/notifications" },
+            { "GET", $"/api/social/peaks/{SampleId}/followed-climbers" },
             { "GET", "/api/admin/social/reports" },
             { "POST", "/api/admin/social/moderation/hide" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
