@@ -59,6 +59,7 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "PUT", "/api/social/me/suggestion-settings" },
             { "POST", $"/api/social/challenges/{SampleId}/participants" },
             { "DELETE", $"/api/social/challenges/{SampleId}/participants/me" },
+            { "PUT", $"/api/social/clubs/{SampleId}/members/me/ranking" },
             { "GET", "/api/admin/social/challenges" },
             { "GET", "/api/admin/social/reports" },
             { "POST", "/api/admin/social/moderation/hide" },
@@ -107,7 +108,8 @@ public sealed class RouteAuthorizationTests : IDisposable
             $"/api/social/ascents/{SampleId}/comments",
             "/api/social/clubs/search?q=avila",
             "/api/social/clubs/montaneros-de-avila",
-            $"/api/social/clubs/{SampleId}/challenges"
+            $"/api/social/clubs/{SampleId}/challenges",
+            $"/api/social/clubs/{SampleId}/ranking?metric=AltitudeMeters&period=AllTime"
         };
 
     [Theory]
