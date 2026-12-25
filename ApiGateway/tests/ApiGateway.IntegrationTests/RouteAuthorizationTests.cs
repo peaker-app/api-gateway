@@ -57,6 +57,9 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "POST", $"/api/social/suggestions/{SampleId}/dismiss" },
             { "GET", "/api/social/me/suggestion-settings" },
             { "PUT", "/api/social/me/suggestion-settings" },
+            { "POST", $"/api/social/challenges/{SampleId}/participants" },
+            { "DELETE", $"/api/social/challenges/{SampleId}/participants/me" },
+            { "GET", "/api/admin/social/challenges" },
             { "GET", "/api/admin/social/reports" },
             { "POST", "/api/admin/social/moderation/hide" },
             { "POST", $"/api/admin/users/{SampleId}/unlock" },
@@ -74,7 +77,11 @@ public sealed class RouteAuthorizationTests : IDisposable
             { "POST", $"/api/admin/social/reports/{SampleId}/assign" },
             { "POST", "/api/admin/social/moderation/hide" },
             { "POST", "/api/admin/social/moderation/restore" },
-            { "GET", "/api/admin/social/moderation/actions" }
+            { "GET", "/api/admin/social/moderation/actions" },
+            { "GET", "/api/admin/social/challenges" },
+            { "POST", "/api/admin/social/challenges" },
+            { "PUT", $"/api/admin/social/challenges/{SampleId}" },
+            { "DELETE", $"/api/admin/social/challenges/{SampleId}" }
         };
 
     public static TheoryData<string> AnonymousRoutes =>
@@ -94,10 +101,13 @@ public sealed class RouteAuthorizationTests : IDisposable
             $"/api/social/users/{SampleId}/followers",
             $"/api/social/users/{SampleId}/following",
             $"/api/social/users/{SampleId}/summary",
+            $"/api/social/users/{SampleId}/badges",
+            "/api/social/challenges",
             $"/api/social/ascents/{SampleId}/kudos",
             $"/api/social/ascents/{SampleId}/comments",
             "/api/social/clubs/search?q=avila",
-            "/api/social/clubs/montaneros-de-avila"
+            "/api/social/clubs/montaneros-de-avila",
+            $"/api/social/clubs/{SampleId}/challenges"
         };
 
     [Theory]
